@@ -9,7 +9,9 @@ path = "src/main.rs"
 required-features = ["cli"]
 
 [dependencies]
-clap = { version = "4.5.4", features = ["derive"], optional = true }
+# clap's default features minus `color`, which only colorizes the output
+# and pulls in several extra crates.
+clap = { version = "4.5.4", default-features = false, features = ["derive", "error-context", "help", "std", "suggestions", "usage"], optional = true }
 memmap2 = { version = "0.9.11", optional = true }
 zerocopy = { version = "0.8.27", features = ["derive"] }
 
